@@ -26,6 +26,23 @@
 
 
 
+
+
+
+
+
+// Дискриминант
+void D(double a, double b, double c) {
+    double d = b*b-4*a*c;
+    std::cout << "D: " << d << "\n";
+    double x1 = (-1 * b + std::sqrt(d)) / 2 * a;
+    double x2 = (-1 * b - std::sqrt(d)) / 2 * a;
+
+    std::cout << "x1: " << x1 << ". x2: " << x2 << "\n";
+};
+
+
+
 // Для 10
 void checkWinAndLose(short countCurrentNumber, short countAttempt, std::vector<int> randomNumbers) {
     if (countCurrentNumber == 3) {
@@ -5841,6 +5858,15 @@ int main() {
     }
     else {
         std::cout << "Неизвестный номер задания.\n";
+
+        double a;
+        double b;
+        double c;
+        std::cin >> a;
+        std::cin >> b;
+        std::cin >> c;
+
+        D(a, b, c);
     };
 
     return 0;
