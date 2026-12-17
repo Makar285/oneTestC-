@@ -1,3 +1,49 @@
+/* #include <iostream>
+#include <Windows.h>
+#include <string>
+
+using namespace std;
+
+
+int main() {
+    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
+
+
+    int answer;
+    int user_mult;
+    std::cout << "Введите число: ";
+    std::cin >> user_mult;
+
+    int multiplier = 1;
+
+    while (multiplier < 10)
+    {
+        std::cout << "Решите пример: " << user_mult << "x" << multiplier << std::endl;
+
+        std::cout << "Введите число: ";
+        std::cin >> answer;
+
+        if (answer == user_mult*multiplier)
+        {
+            std::cout << "Пример решен правильно!" << std::endl;
+        }
+        else
+        {
+            std::cout << "Ошибка, пример решен неверно!" << std::endl;
+            exit(0);
+        }
+
+        multiplier = multiplier + 1;
+    }
+    std::cout << "Примеры решены, поздравляем!" << std::endl;
+}
+
+
+*/
+
+
+
 // Задания с https://docs.google.com/document/d/1yzHwap5xYbqxq3509M7aAE5waWRgmNDE5ixxzlQf-Jw/edit?clckid=01128af8&tab=t.0
 
 #include <iostream>
@@ -23,6 +69,9 @@
 
 
 #include <cctype>
+
+
+#include <conio.h>
 
 
 
@@ -1976,13 +2025,14 @@ short whoIsWin(std::vector<char> table, char figureOnePlayer, char figureTwoPlay
 
 
 int main() {
+    /*
     // Устанавливаем кодировку UTF-8 для ввода и вывода
     SetConsoleCP(65001);
     SetConsoleOutputCP(65001);
 
     // Обязательно настраиваем вывод std::cout на работу с UTF-8
     std::setlocale(LC_ALL, ".UTF8");
-
+    */
 
 
     std::cout << "Выберите номер задания: ";
@@ -5855,6 +5905,118 @@ int main() {
         else {
             std::cout << "false\n";
         };
+    }
+    else if (n == -10000) {
+
+        SetConsoleCP(65001);
+        SetConsoleOutputCP(65001);
+
+
+        short map[10][10] = {
+            {1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+            {1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+            {1, 0, 2, 0, 0, 0, 0, 2, 0, 1},
+            {1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+            {1, 0, 0, 0, 0, 2, 0, 0, 0, 1},
+            {1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+            {1, 0, 0, 2, 0, 0, 0, 0, 0, 1},
+            {1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+            {1, 0, 0, 0, 0, 0, 0, 0, 2, 1},
+            {1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+        };
+
+        short countFruits = 5;
+
+        short playerX = 1;
+        short playerY = 1;
+        short total = 0;
+
+        int countPresses = 0;
+
+        while (true) {
+            system("cls");
+
+
+            std::cout << "TOTAL: " << total << "\n";
+            std::cout << "нажатий: " << countPresses << "\n";
+
+
+            for (short x = 0; x < 10; x++) {
+                for (short y = 0; y < 10; y++) {
+                    if (playerX == x && playerY == y) {
+                        std::cout << "@ ";
+                    }
+                    else if (map[x][y] == 0) {
+                        std::cout << "  ";
+                    }
+                    else if (map[x][y] == 1) {
+                        std::cout << "# ";
+                    }
+                    else if (map[x][y] == 2) {
+                        std::cout << "^ ";
+                    };
+                }
+
+                std::cout << "\n";
+            }
+
+            if (total == countFruits) {
+                std::cout << "WINNER за " << countPresses << " нажатий\n";
+                break;
+            }
+
+            switch (_getch()) {
+                case 'w':
+                    countPresses++;
+
+                    if (map[playerX - 1][playerY] == 2) {
+                        total++;
+                        map[playerX - 1][playerY] = 0;
+                    }
+
+                    if (map[playerX - 1][playerY] != 1) {
+                        playerX--;
+                    }
+                    break;
+
+                case 's':
+                    countPresses++;
+
+                    if (map[playerX + 1][playerY] == 2) {
+                        total++;
+                        map[playerX + 1][playerY] = 0;
+                    }
+
+                    if (map[playerX + 1][playerY] != 1) {
+                        playerX++;
+                    }
+                    break;
+                case 'a':
+                    countPresses++;
+
+                    if (map[playerX][playerY - 1] == 2) {
+                        total++;
+                        map[playerX][playerY - 1] = 0;
+                    }
+
+                    if (map[playerX][playerY - 1] != 1) {
+                        playerY--;
+                    }
+                    break;
+                case 'd':
+                    countPresses++;
+
+                    if (map[playerX][playerY + 1] == 2) {
+                        total++;
+                        map[playerX][playerY + 1] = 0;
+                    }
+
+                    if (map[playerX][playerY + 1] != 1) {
+                        playerY++;
+                    }
+                    break;
+            }
+        }
     }
     else {
         std::cout << "Неизвестный номер задания.\n";
