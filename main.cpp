@@ -5967,51 +5967,53 @@ int main() {
 
             switch (_getch()) {
                 case 'w':
-                    countPresses++;
-
+                case 'W':
                     if (map[playerX - 1][playerY] == 2) {
                         total++;
                         map[playerX - 1][playerY] = 0;
                     }
 
                     if (map[playerX - 1][playerY] != 1) {
+                        countPresses++;
                         playerX--;
                     }
                     break;
 
                 case 's':
-                    countPresses++;
-
+                case 'S':
                     if (map[playerX + 1][playerY] == 2) {
                         total++;
                         map[playerX + 1][playerY] = 0;
                     }
 
                     if (map[playerX + 1][playerY] != 1) {
+                        countPresses++;
                         playerX++;
                     }
                     break;
-                case 'a':
-                    countPresses++;
 
+                case 'a':
+                case 'A':
                     if (map[playerX][playerY - 1] == 2) {
                         total++;
                         map[playerX][playerY - 1] = 0;
                     }
 
                     if (map[playerX][playerY - 1] != 1) {
+                        countPresses++;
                         playerY--;
                     }
                     break;
-                case 'd':
-                    countPresses++;
 
+                case 'd':
+                case 'D':
                     if (map[playerX][playerY + 1] == 2) {
                         total++;
                         map[playerX][playerY + 1] = 0;
                     }
 
                     if (map[playerX][playerY + 1] != 1) {
+                        countPresses++;
                         playerY++;
                     }
                     break;
