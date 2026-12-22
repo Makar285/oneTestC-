@@ -20,7 +20,6 @@ for x in range(-50, 50):
 done() # не дает закрыться программе по выполнения
 """
 
-
 """
 from turtle import *
 k = 18
@@ -53,12 +52,13 @@ for x in range(-50, 50):
 """
 
 
+"""
 from turtle import *
 k = 9
 tracer(0)
 left(90)
 
-x = 20
+x = 20 # в ручную подставлять числа и считать площадь
 
 forward((x+2)*k)
 for _ in range(4):
@@ -79,3 +79,124 @@ for x in range(-50, 50):
         dot(2, "red")
 
 
+"""
+
+"""
+from turtle import *
+
+k = 20
+tracer(0)
+left(90)
+
+for _ in range(4):
+    forward(10*k)
+    right(270)
+
+up()
+
+forward(3*k)
+right(270)
+forward(5*k)
+right(90)
+
+down()
+
+for _ in range(2):
+    forward(10*k)
+    right(270)
+    forward(12*k)
+    right(270)
+
+
+up()
+
+for x in range(-50, 50):
+    for y in range(-50, 50):
+         goto(x*k, y*k);
+         dot(3, "red")
+
+update()
+"""
+# print(13*11+11*11-6*8)
+
+
+"""
+from turtle import *
+
+k = 15
+left(90)
+tracer(0)
+
+for _ in range(9):
+    forward(29*k)
+    right(90)
+    forward(17*k)
+    right(90)
+
+up()
+
+forward(5*k)
+right(90)
+forward(k)
+left(90)
+
+down()
+
+for _ in range(9):
+    forward(64*k)
+    right(90)
+    forward(48*k)
+    right(90)
+
+up()
+
+for x in range(-50, 50):
+    for y in range(-50,  50):
+        goto(x*k, y*k)
+        dot(4, "red")
+
+update()
+
+print(17*25)
+"""
+
+
+
+"""
+a=["А", "О", "У"]
+
+o = 0
+
+for i in range(3):
+    for j in range(3):
+        for k in range(3):
+            for m in range(3):
+                for q in range(3):
+                    o+=1
+
+                    print(o, "   ", a[i], a[j], a[k], a[m], a[q])
+"""
+
+
+count = 0
+
+a = ["С", "Л", "О", "Н"]
+
+for i in range(4):
+    for j in range(4):
+        for k in range(4):
+            for m in range(4):
+                for q in range(4):
+
+                    b = a[i] + a[j] + a[k] + a[m] + a[q]
+
+                    countC = 0
+                    for u in b:
+                        if(u == a[0]):
+                            countC += 1
+
+                    if(countC == 1):
+                        count+=1
+                        print(b)
+
+print(count)
